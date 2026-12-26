@@ -1,0 +1,65 @@
+<div align="center">
+
+<img src="thumbnail.png" alt="Exoskeleton with a gear and a slider" width="144">
+
+# Adjustable Exoskeleton
+
+**Too fast in late game? Set your own exoskeleton speed limit and toggle it with one click.**
+
+![Factorio 2.1](https://img.shields.io/badge/Factorio-2.1-orange)
+![Version 0.0.1](https://img.shields.io/badge/version-0.0.1-blue)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+</div>
+
+A power armor full of exoskeletons is great for crossing the map and terrible for placing a single inserter. With this mod you choose how fast you want to run, for example 500% instead of 1150%, and switch between that and full speed whenever you like.
+
+## Features
+
+- **Speed limit window** with a slider and a number field that stay in sync. Drag to a share of your maximum speed, or type the exact speed you want.
+- **Toggle shortcut** to switch between your limit and full speed.
+- **Shows your real maximum speed**, including exoskeleton quality and movement speed bonuses of your force.
+- **Adapts to your equipment.** A limit of 500% stays 500% when you add or remove exoskeletons. If your maximum is lower than the limit, you simply run at your maximum.
+- **Per-player settings**, stored in the save game.
+- Works with and without Space Age.
+- English and German translation.
+
+## Usage
+
+The mod adds two shortcuts. Pin them to your shortcut bar through the shortcut selection menu.
+
+| | Shortcut | What it does |
+|:---:|---|---|
+| <img src="graphics/icons/settings.png" alt="" width="32"> | **Set exoskeleton speed limit** | Opens the window to choose your speed |
+| <img src="graphics/icons/toggle.png" alt="" width="32"> | **Toggle exoskeleton speed limit** | Switches the limit on or off |
+
+1. Open the settings and pick a speed with the slider or the number field.
+2. Click **Save** or press Enter in the number field.
+3. Use the toggle shortcut to switch the limit on. It stays highlighted while the limit is active.
+
+Moving the slider all the way to the right means no limit: you always run at your maximum speed.
+
+## Installation
+
+1. Download this repository with **Code → Download ZIP** and extract it.
+2. Rename the extracted folder to `adjustable_exoskeleton`.
+3. Move it into your Factorio `mods` folder:
+   - Windows: `%APPDATA%\Factorio\mods`
+   - Linux: `~/.factorio/mods`
+   - macOS: `~/Library/Application Support/factorio/mods`
+4. Restart Factorio.
+
+Requires Factorio 2.1.
+
+## Good to know
+
+- **Switch the limit off before you remove the mod.** Otherwise your character may stay slow in that save.
+- Other mods that change the character's running speed may conflict with this one.
+
+## Feedback
+
+Found a bug or have an idea? [Open an issue](https://github.com/LordMauldascha/Factorio-Adjustable-Exoskeleton/issues).
+
+## License
+
+Distributed under the [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license. See [LICENSE.txt](LICENSE.txt).
