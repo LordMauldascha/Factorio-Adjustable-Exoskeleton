@@ -14,6 +14,16 @@
 
 A power armor full of exoskeletons is great for crossing the map and terrible for placing a single inserter. With this mod you choose how fast you want to run, for example 500% instead of 1150%, and switch between that and full speed whenever you like.
 
+<div align="center">
+
+<img src="docs/window.png" alt="Speed limit window with slider, number field and save button (German translation)">
+&nbsp;&nbsp;
+<img src="docs/shortcuts.png" alt="Both shortcuts in the shortcut bar">
+
+<sub>The speed limit window (German translation) and the two shortcuts</sub>
+
+</div>
+
 ## Features
 
 - **Speed limit window** with a slider and a number field that stay in sync. Drag to a share of your maximum speed, or type the exact speed you want.
