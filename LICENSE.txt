@@ -1,0 +1,5 @@
+Github: https://github.com/LordMauldascha/Factorio-Adjustable-Exoskeleton
+
+Distributed under the terms of the Creative Commons BY-NC-SA 4.0 license
+
+See https://creativecommons.org/licenses/by-nc-sa/4.0/ for full details.

@@ -1,0 +1,12 @@
+{
+  "name": "adjustable_exoskeleton",
+  "version": "0.0.1",
+  "title": "Adjustable Exoskeleton",
+  "author": "LordMauldascha",
+  "homepage": "https://github.com/LordMauldascha/Factorio-Adjustable-Exoskeleton",
+  "description": "Too fast in late game? Now Fine Tune your Exoskeleton and toggle it!",
+  "factorio_version": "2.1",
+  "dependencies": [
+    "base >= 2.1.0"
+  ]
+}
