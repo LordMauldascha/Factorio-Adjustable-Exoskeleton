@@ -7,6 +7,7 @@ local gui = require("scripts.gui")
 local speed = require("scripts.speed")
 
 local SETTINGS_SHORTCUT = "adjustable-exoskeleton-settings"
+-- Name of both the shortcut and the hotkey.
 local TOGGLE_SHORTCUT = "adjustable-exoskeleton-toggle"
 
 -- storage.players[player_index]:
@@ -52,6 +53,16 @@ local function show_message(player, message)
   player.create_local_flying_text({ text = message, create_at_cursor = true })
 end
 
+local function toggle(player)
+  local state = get_state(player.index)
+  state.enabled = not state.enabled
+  player.set_shortcut_toggled(TOGGLE_SHORTCUT, state.enabled)
+  speed.update(state, player.character)
+  if state.enabled and not state.limit then
+    show_message(player, { "adjustable-exoskeleton.no-limit" })
+  end
+end
+
 script.on_init(init_storage)
 script.on_configuration_changed(init_storage)
 
@@ -70,12 +81,14 @@ script.on_event(defines.events.on_lua_shortcut, function(event)
       show_message(player, { "adjustable-exoskeleton.no-character" })
     end
   elseif event.prototype_name == TOGGLE_SHORTCUT then
-    state.enabled = not state.enabled
-    player.set_shortcut_toggled(TOGGLE_SHORTCUT, state.enabled)
-    speed.update(state, player.character)
-    if state.enabled and not state.limit then
-      show_message(player, { "adjustable-exoskeleton.no-limit" })
-    end
+    toggle(player)
+  end
+end)
+
+script.on_event(TOGGLE_SHORTCUT, function(event)
+  local player = game.get_player(event.player_index)
+  if player then
+    toggle(player)
   end
 end)
 

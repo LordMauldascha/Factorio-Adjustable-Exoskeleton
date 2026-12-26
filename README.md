@@ -7,7 +7,7 @@
 **Too fast in late game? Set your own exoskeleton speed limit and toggle it with one click.**
 
 ![Factorio 2.1](https://img.shields.io/badge/Factorio-2.1-orange)
-![Version 0.0.2](https://img.shields.io/badge/version-0.0.2-blue)
+![Version 0.0.3](https://img.shields.io/badge/version-0.0.3-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE.txt)
 
 </div>
@@ -27,7 +27,7 @@ A power armor full of exoskeletons is great for crossing the map and terrible fo
 ## Features
 
 - **Speed limit window** with a slider and a number field that stay in sync. Drag to a share of your maximum speed, or type the exact speed you want.
-- **Toggle shortcut** to switch between your limit and full speed.
+- **Toggle shortcut and hotkey** (`Shift + Alt + E`) to switch between your limit and full speed.
 - **Shows your real maximum speed**, including exoskeleton quality and movement speed bonuses of your force.
 - **Adapts to your equipment.** A limit of 500% stays 500% when you add or remove exoskeletons. If your maximum is lower than the limit, you simply run at your maximum.
 - **Per-player settings**, stored in the save game.
@@ -45,13 +45,13 @@ The mod adds two shortcuts. Pin them to your shortcut bar through the shortcut s
 
 1. Open the settings and pick a speed with the slider or the number field.
 2. Click **Save** or press Enter in the number field.
-3. Use the toggle shortcut to switch the limit on. It stays highlighted while the limit is active.
+3. Use the toggle shortcut or press `Shift + Alt + E` to switch the limit on. The shortcut stays highlighted while the limit is active. You can change the hotkey in the control settings.
 
 Moving the slider all the way to the right means no limit: you always run at your maximum speed.
 
 ## Installation
 
-1. Download `adjustable_exoskeleton_0.0.2.zip` from the [latest release](https://github.com/LordMauldascha/Factorio-Adjustable-Exoskeleton/releases/latest).
+1. Download `adjustable_exoskeleton_0.0.3.zip` from the [latest release](https://github.com/LordMauldascha/Factorio-Adjustable-Exoskeleton/releases/latest).
 2. Move the zip file into your Factorio `mods` folder. Do not extract it.
    - Windows: `%APPDATA%\Factorio\mods`
    - Linux: `~/.factorio/mods`

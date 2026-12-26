@@ -15,6 +15,7 @@ data:extend({
     order = "z[adjustable-exoskeleton]-b[toggle]",
     action = "lua",
     toggleable = true,
+    associated_control_input = "adjustable-exoskeleton-toggle",
     icon = "__adjustable_exoskeleton__/graphics/icons/toggle.png",
     icon_size = 64,
     small_icon = "__adjustable_exoskeleton__/graphics/icons/toggle.png",
