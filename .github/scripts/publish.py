@@ -4,11 +4,10 @@ Usage: publish.py build TAG OUTPUT_DIR    build the mod zip from a tag, print it
        publish.py portal TAG ZIP          upload the zip to the mod portal
 
 Environment variables for "portal":
-  FACTORIO_API_KEY     API key with the usages Publish Mods, Upload Mods and Edit Mods
-  FACTORIO_LICENSE_ID  ID of the custom license on the mod portal
-  GITHUB_REPOSITORY    owner/name, set by GitHub Actions
-  DRY_RUN              "true" to only show what would happen
-  UPDATE_DETAILS       "true" to also update the details of an already published mod
+  FACTORIO_API_KEY   API key with the usages Publish Mods, Upload Mods and Edit Mods
+  GITHUB_REPOSITORY  owner/name, set by GitHub Actions
+  DRY_RUN            "true" to only show what would happen
+  UPDATE_DETAILS     "true" to also update the details of an already published mod
 """
 
 import json
@@ -23,6 +22,7 @@ import requests
 
 PORTAL = os.environ.get("MOD_PORTAL_URL", "https://mods.factorio.com")
 CATEGORY = "utilities"
+LICENSE = "default_mit"
 TAGS = ["armor", "transportation"]
 # Everything in the repository is part of the mod, except for these paths.
 NOT_IN_MOD = [".github", ".gitignore", "README.md", "docs"]
@@ -75,7 +75,7 @@ def portal_description(tag, repository):
     text = re.sub(r"^## Installation\n.*?(?=^## |\Z)", "", text, flags=re.MULTILINE | re.DOTALL)
     text = re.sub(r"<img\b[^>]*>", image, text)
     text = re.sub(r"</?(?:div|sub)\b[^>]*>", "", text).replace("&nbsp;", "")
-    text = re.sub(r"(?<!!)\[([^\]]*)\]\((?!\w+:|#)([^)]+)\)", lambda m: f"[{m[1]}]({blob}{m[2]})", text)
+    text = re.sub(r"\]\((?!\w+:|#)([^)]+)\)", lambda m: f"]({blob}{m[1]})", text)
     text = re.sub(r"^[ \t]+$", "", text, flags=re.MULTILINE)
     return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
 
@@ -107,7 +107,6 @@ def portal(tag, zip_path):
     name, version = info["name"], info["version"]
     repository = os.environ["GITHUB_REPOSITORY"]
     api_key = os.environ.get("FACTORIO_API_KEY", "").strip()
-    license_id = os.environ.get("FACTORIO_LICENSE_ID", "").strip().removeprefix("custom_")
 
     versions = published_versions(name)
     first = versions is None
@@ -120,19 +119,13 @@ def portal(tag, zip_path):
     print(f"Set details: {'yes' if details else 'no'}")
     description = portal_description(tag, repository)
 
-    missing = []
-    if not api_key:
-        missing.append("secret FACTORIO_API_KEY")
-    if details and not license_id:
-        missing.append("variable FACTORIO_LICENSE_ID")
-
     if os.environ.get("DRY_RUN") == "true":
-        print(f"Missing settings: {', '.join(missing) or 'none'}")
+        print(f"API key: {'set' if api_key else 'missing'}")
         print(f"\nDescription for the portal:\n\n{description}")
         print("Dry run, nothing was uploaded.")
         return
-    if missing:
-        sys.exit(f"Missing in the repository settings: {', '.join(missing)}")
+    if not api_key:
+        sys.exit("The secret FACTORIO_API_KEY is missing in the repository settings.")
 
     headers = {"Authorization": f"Bearer {api_key}"}
     source_url = f"https://github.com/{repository}"
@@ -145,7 +138,7 @@ def portal(tag, zip_path):
             fields = {
                 "description": description,
                 "category": CATEGORY,
-                "license": f"custom_{license_id}",
+                "license": LICENSE,
                 "source_url": source_url,
             }
         with open(zip_path, "rb") as file:
@@ -160,7 +153,7 @@ def portal(tag, zip_path):
             "description": description,
             "category": CATEGORY,
             "tags": TAGS,
-            "license": f"custom_{license_id}",
+            "license": LICENSE,
             "homepage": info["homepage"],
             "source_url": source_url,
         })

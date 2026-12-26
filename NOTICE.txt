@@ -1,0 +1,7 @@
+Adjustable Exoskeleton
+https://github.com/LordMauldascha/Factorio-Adjustable-Exoskeleton
+
+The MIT license in LICENSE.txt does not cover the exoskeleton artwork.
+graphics/exoskeleton.png is an original Factorio graphic by Wube Software.
+The icons in graphics/icons and thumbnail.png are based on it.
+All rights to that artwork remain with Wube Software.

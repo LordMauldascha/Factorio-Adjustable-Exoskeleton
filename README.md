@@ -7,8 +7,8 @@
 **Too fast in late game? Set your own exoskeleton speed limit and toggle it with one click.**
 
 ![Factorio 2.1](https://img.shields.io/badge/Factorio-2.1-orange)
-![Version 0.0.1](https://img.shields.io/badge/version-0.0.1-blue)
-[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+![Version 0.0.2](https://img.shields.io/badge/version-0.0.2-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE.txt)
 
 </div>
 
@@ -51,7 +51,7 @@ Moving the slider all the way to the right means no limit: you always run at you
 
 ## Installation
 
-1. Download `adjustable_exoskeleton_0.0.1.zip` from the [latest release](https://github.com/LordMauldascha/Factorio-Adjustable-Exoskeleton/releases/latest).
+1. Download `adjustable_exoskeleton_0.0.2.zip` from the [latest release](https://github.com/LordMauldascha/Factorio-Adjustable-Exoskeleton/releases/latest).
 2. Move the zip file into your Factorio `mods` folder. Do not extract it.
    - Windows: `%APPDATA%\Factorio\mods`
    - Linux: `~/.factorio/mods`
@@ -71,4 +71,6 @@ Found a bug or have an idea? [Open an issue](https://github.com/LordMauldascha/F
 
 ## License
 
-Distributed under the [Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license. See [LICENSE.txt](LICENSE.txt).
+Distributed under the [MIT license](LICENSE.txt).
+
+The exoskeleton artwork is an original Factorio graphic by Wube Software and is not covered by this license. See [NOTICE.txt](NOTICE.txt).
