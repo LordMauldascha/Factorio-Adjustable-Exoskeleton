@@ -51,13 +51,12 @@ Moving the slider all the way to the right means no limit: you always run at you
 
 ## Installation
 
-1. Download this repository with **Code → Download ZIP** and extract it.
-2. Rename the extracted folder to `adjustable_exoskeleton`.
-3. Move it into your Factorio `mods` folder:
+1. Download `adjustable_exoskeleton_0.0.1.zip` from the [latest release](https://github.com/LordMauldascha/Factorio-Adjustable-Exoskeleton/releases/latest).
+2. Move the zip file into your Factorio `mods` folder. Do not extract it.
    - Windows: `%APPDATA%\Factorio\mods`
    - Linux: `~/.factorio/mods`
    - macOS: `~/Library/Application Support/factorio/mods`
-4. Restart Factorio.
+3. Restart Factorio.
 
 Requires Factorio 2.1.
 
